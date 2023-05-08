@@ -1,6 +1,6 @@
 ### Users
-- open_id
-- phone (Number)
+- _id (6-digit number string padded with 0)
+- _openid
 - name (String)
 - role (String)
 - balance (Number)
