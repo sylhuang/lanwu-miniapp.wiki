@@ -1,18 +1,19 @@
-### User
+### Users
 - open_id
-- phone (number)
-- name (text)
-- role (text/enum)
-- balance (number)
-- wallet (array)
+- phone (Number)
+- name (String)
+- role (String)
+- balance (Number)
+- wallet (Array)
   - card_id
-  - card_type (text/enum)
+  - card_type (String)
   - active (boolean)
-  - activation_date (datetime)
-  - expiration_date (datetime)
-  - balance (number)
+  - activation_date (Date)
+  - expiration_date (Date)
+  - balance (Number)
 
-### Visit
+### Visits
 - user_id
-- date (datetime)
+- date (Date)
 - card_id
+- location (String/GeoPoint)
