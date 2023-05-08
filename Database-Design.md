@@ -7,7 +7,7 @@
 - wallet (Array)
   - card_id
   - card_type (String)
-  - active (boolean)
+  - active (Bool)
   - activation_date (Date)
   - expiration_date (Date)
   - balance (Number)
