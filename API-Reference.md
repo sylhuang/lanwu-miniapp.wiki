@@ -134,4 +134,39 @@ _Return_
 }
 ```
 
+### activateCardById
+_Description_
+* Activate a card from a user's wallet. Note: only seasonal card can be activated at this time.
 
+_Parameters_ 
+```
+{
+  "data": {
+    "id": "000010",
+    "cardId": 1683641095812
+  }
+}
+```
+
+_Return_
+```
+{
+  "id": "000000",
+  "wallet": [
+    {
+      "id": 1683642443842,
+      "type": "times",
+      "activation": "2023-05-20T00:00:00.000Z",
+      "expiration": "2024-05-19T00:00:00.000Z",
+      "balance": 10
+    },
+    {
+      "id": 1683645636884,
+      "type": "seasonal",
+      "activation": "2023-05-01T00:00:00.000Z",
+      "expiration": "2023-07-31T00:00:00.000Z",
+      "balance": null
+    }
+  ]
+}
+```
