@@ -2,12 +2,11 @@
 - _id (6-digit number string padded with 0)
 - _openid
 - name (String)
-- role (String)
+- role (Array[String])
 - balance (Number)
 - wallet (Array)
   - card_id
   - card_type (String)
-  - active (Bool)
   - activation_date (Date)
   - expiration_date (Date)
   - balance (Number)
