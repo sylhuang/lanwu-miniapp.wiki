@@ -67,4 +67,71 @@ _Return_
 }
 ```
 
+### addCardByType
+_Description_
+* Add a card to a user's wallet.
+
+_Parameters_ 
+```
+{
+  "data": {
+    "id": "000010",
+    "cardType": "seasonal", #"annual", "times"
+  }
+}
+```
+
+_Return_
+```
+{
+  "id": "000000",
+  "wallet": [
+    {
+      "id": 1683642443842,
+      "type": "times",
+      "activation": "2023-05-20T00:00:00.000Z",
+      "expiration": "2024-05-19T00:00:00.000Z",
+      "balance": 10
+    },
+    {
+      "id": 1683645636884,
+      "type": "seasonal",
+      "activation": null,
+      "expiration": null,
+      "balance": null
+    }
+  ]
+}
+```
+
+### removeCardById
+_Description_
+* Remove a card from a user's wallet.
+
+_Parameters_ 
+```
+{
+  "data": {
+    "id": "000010",
+    "cardId": 1683641095812
+  }
+}
+```
+
+_Return_
+```
+{
+  "id": "000000",
+  "wallet": [
+    {
+      "id": 1683642443842,
+      "type": "times",
+      "activation": "2023-05-20T00:00:00.000Z",
+      "expiration": "2024-05-19T00:00:00.000Z",
+      "balance": 10
+    }
+  ]
+}
+```
+
 
