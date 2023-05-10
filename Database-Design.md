@@ -2,7 +2,8 @@
 - _id (6-digit number string padded with 0)
 - _openid
 - name (String)
-- role (Array[String])
+- alias (String)
+- roles (Array[String])
 - balance (Number)
 - wallet (Array)
   - card_id
