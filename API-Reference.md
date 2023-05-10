@@ -12,15 +12,16 @@ _Return_
 {
   "id": "000000",
   "name": "meeple000000",
+  "alias": null,
   "roles": [
     "user"
   ],
   "balance": 0,
   "wallet": [
     {
-      "id": 1683641095812,
+      "id": 1683692161422,
       "type": "guest",
-      "activation": "2023-05-09T14:04:55.812Z",
+      "activation": "2023-05-10T04:16:01.422Z",
       "expiration": null,
       "balance": null
     }
@@ -52,8 +53,8 @@ _Parameters_
 ```
 {
   "data": {
-    "id": "000010",
-    "balance": 10
+    "id": "000000",
+    "balance": -10
   }
 }
 ```
@@ -75,7 +76,7 @@ _Parameters_
 ```
 {
   "data": {
-    "id": "000010",
+    "id": "000000",
     "cardType": "seasonal", #"annual", "times"
   }
 }
@@ -164,7 +165,7 @@ _Return_
       "id": 1683645636884,
       "type": "seasonal",
       "activation": "2023-05-01T00:00:00.000Z",
-      "expiration": "2023-07-31T00:00:00.000Z",
+      "expiration": "2023-07-31T23:59:59.000Z",
       "balance": null
     }
   ]
