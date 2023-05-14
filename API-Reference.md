@@ -246,7 +246,7 @@ _Return_
 
 ### checkin
 _Description_
-* Check in a user today with given card
+* Check in a user today with given card. This will automatically create a new visit record for this user and charge the card or user depending on card and date.
 
 _Parameters_ 
 ```
