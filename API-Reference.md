@@ -56,7 +56,7 @@ _Return_
     "type": String,
     "activation": Date,
     "expiration": Date,
-    "balance": Number,
+    "balance": Number
   }]
 }
 ```
@@ -96,7 +96,7 @@ _Parameters_
   "action": "addCardByType",
   "data": {
     "id": "000000",
-    "cardType": "seasonal", #"annual", "times"
+    "cardType": "seasonal" #"annual", "times"
   }
 }
 ```
@@ -110,7 +110,7 @@ _Return_
     "type": String,
     "activation": Date,
     "expiration": Date,
-    "balance": Number,
+    "balance": Number
   }]
 }
 ```
@@ -139,7 +139,7 @@ _Return_
     "type": String,
     "activation": Date,
     "expiration": Date,
-    "balance": Number,
+    "balance": Number
   }]
 }
 ```
@@ -166,7 +166,7 @@ _Return_
    "type": String,
    "activation": Date,
    "expiration": Date,
-   "balance": Number,
+   "balance": Number
 }
 ```
 
@@ -192,7 +192,7 @@ _Return_
    "type": String,
    "activation": Date,
    "expiration": Date,
-   "balance": Number,
+   "balance": Number
 }
 ```
 
@@ -205,7 +205,7 @@ _Parameters_
 {
   "action": "getValidCards",
   "data": {
-    "id": "000000",
+    "id": "000000"
   }
 }
 ```
@@ -217,7 +217,7 @@ Array[Card {
    "type": String,
    "activation": Date,
    "expiration": Date,
-   "balance": Number,
+   "balance": Number
 }]
 ```
 
@@ -231,7 +231,7 @@ _Parameters_
 {
   "action": "getCheckInStatus",
   "data": {
-    "id": "000000",
+    "id": "000000"
   }
 }
 ```
@@ -254,7 +254,7 @@ _Parameters_
   "action": "checkin",
   "data": {
     "id": String,
-    "cardId": String,
+    "cardId": String
   }
 }
 ```
