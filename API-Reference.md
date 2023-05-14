@@ -1,5 +1,4 @@
-# users 用户
-### getOrCreateCurrentUser
+# login 登录
 _Description_
 * Get and return one user based on current user openid. Create and return the user if it does not exist.
 
@@ -19,7 +18,7 @@ _Return_
   "balance": 0,
   "wallet": [
     {
-      "id": 1683692161422,
+      "id": "1683692161422",
       "type": "guest",
       "activation": "2023-05-10T04:16:01.422Z",
       "expiration": null,
@@ -29,21 +28,38 @@ _Return_
 }
 ```
 
-### getUsers
+# user 用户
+### getUserById
 _Description_
-* Get and return all users match filter condition.
+* Get and one user based on user id
 
 _Parameters_ 
 ```
 {
-  "filter": {
-    "id": "000010",
+  "action": "getUserById",
+  "data": {
+    "id": "000000",
   }
 }
 ```
 
 _Return_
-* User Object Array - e.g. `[]`
+```
+{
+  "id": String,
+  "name": String,
+  "alias": String,
+  "roles": Array[String],
+  "balance": Number,
+  "wallet": Array[Card {
+    "id": String,
+    "type": String,
+    "activation": Date,
+    "expiration": Date,
+    "balance": Number,
+  }]
+}
+```
 
 ### updateUserInfo
 _Description_
@@ -52,6 +68,7 @@ _Description_
 _Parameters_ 
 ```
 {
+  "action": "updateUserInfo",
   "data": {
     "id": "000000",
     "balance": -10
@@ -68,6 +85,7 @@ _Return_
 }
 ```
 
+# card 卡
 ### addCardByType
 _Description_
 * Add a card to a user's wallet.
@@ -75,6 +93,7 @@ _Description_
 _Parameters_ 
 ```
 {
+  "action": "addCardByType",
   "data": {
     "id": "000000",
     "cardType": "seasonal", #"annual", "times"
@@ -85,23 +104,14 @@ _Parameters_
 _Return_
 ```
 {
-  "id": "000000",
-  "wallet": [
-    {
-      "id": 1683642443842,
-      "type": "times",
-      "activation": "2023-04-20T00:00:00.000Z",
-      "expiration": "2024-04-19T00:00:00.000Z",
-      "balance": 10
-    },
-    {
-      "id": 1683645636884,
-      "type": "seasonal",
-      "activation": null,
-      "expiration": null,
-      "balance": null
-    }
-  ]
+  "id": String,
+  "wallet": Array[Card {
+    "id": String,
+    "type": String,
+    "activation": Date,
+    "expiration": Date,
+    "balance": Number,
+  }]
 }
 ```
 
@@ -112,9 +122,10 @@ _Description_
 _Parameters_ 
 ```
 {
+  "action": "removeCardById",
   "data": {
-    "id": "000010",
-    "cardId": 1683641095812
+    "id": "000000",
+    "cardId": "1683641095812"
   }
 }
 ```
@@ -122,16 +133,14 @@ _Parameters_
 _Return_
 ```
 {
-  "id": "000000",
-  "wallet": [
-    {
-      "id": 1683642443842,
-      "type": "times",
-      "activation": "2023-04-20T00:00:00.000Z",
-      "expiration": "2024-04-19T00:00:00.000Z",
-      "balance": 10
-    }
-  ]
+  "id": String,
+  "wallet": Array[Card {
+    "id": String,
+    "type": String,
+    "activation": Date,
+    "expiration": Date,
+    "balance": Number,
+  }]
 }
 ```
 
@@ -142,9 +151,10 @@ _Description_
 _Parameters_ 
 ```
 {
+  "action": "activateCardById",
   "data": {
-    "id": "000010",
-    "cardId": 1683641095812
+    "id": "000000",
+    "cardId": "1683641095812"
   }
 }
 ```
@@ -152,22 +162,109 @@ _Parameters_
 _Return_
 ```
 {
-  "id": "000000",
-  "wallet": [
-    {
-      "id": 1683642443842,
-      "type": "times",
-      "activation": "2023-05-20T00:00:00.000Z",
-      "expiration": "2024-05-19T00:00:00.000Z",
-      "balance": 10
-    },
-    {
-      "id": 1683645636884,
-      "type": "seasonal",
-      "activation": "2023-05-01T00:00:00.000Z",
-      "expiration": "2023-07-31T23:59:59.000Z",
-      "balance": null
-    }
-  ]
+   "id": String,
+   "type": String,
+   "activation": Date,
+   "expiration": Date,
+   "balance": Number,
+}
+```
+
+### chargeCardById
+_Description_
+* Charge a card given card id based on today's date.
+
+_Parameters_ 
+```
+{
+  "action": "chargeCardById",
+  "data": {
+    "id": "000000",
+    "cardId": "1683641095812"
+  }
+}
+```
+
+_Return_
+```
+{
+   "id": String,
+   "type": String,
+   "activation": Date,
+   "expiration": Date,
+   "balance": Number,
+}
+```
+
+### getValidCards
+_Description_
+* Get a list of valid cards for a user, including ones activate-able.
+
+_Parameters_ 
+```
+{
+  "action": "getValidCards",
+  "data": {
+    "id": "000000",
+  }
+}
+```
+
+_Return_
+```
+Array[Card {
+   "id": String,
+   "type": String,
+   "activation": Date,
+   "expiration": Date,
+   "balance": Number,
+}]
+```
+
+# checkin 签到
+### getCheckInStatus
+_Description_
+* Get user's checkin status today.
+
+_Parameters_ 
+```
+{
+  "action": "getCheckInStatus",
+  "data": {
+    "id": "000000",
+  }
+}
+```
+
+_Return_
+```
+{
+  "isCheckedIn": Boolean,
+  "cardId": String,
+}
+```
+
+### checkin
+_Description_
+* Check in a user today with given card
+
+_Parameters_ 
+```
+{
+  "action": "checkin",
+  "data": {
+    "id": String,
+    "cardId": String,
+  }
+}
+```
+
+_Return_
+```
+{
+  "id": String,
+  "cardId": String,
+  "userId": String,
+  "date": Date
 }
 ```
