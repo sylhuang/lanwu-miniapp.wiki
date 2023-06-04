@@ -195,7 +195,7 @@ _Return_
 
 ### chargeCardById
 _Description_
-* Charge a card given card id based on date.
+* Charge a card given card id based on date. (Or give back credit if `revoke` is true)
 
 _Parameters_ 
 ```
@@ -205,6 +205,7 @@ _Parameters_
     "id": "000000",
     "cardId": "1683641095812",
     "date": "2023-05-01" # [optional] default: today
+    "revoke": false # [optional] default: false
   }
 }
 ```
@@ -296,3 +297,26 @@ _Return_
   "date": Date
 }
 ```
+
+### revokeCheckIn
+_Description_
+* Revoke a user's checkin on specified date. This will automatically delete the visit record and revoke the charge on card or user depending on card type and date.
+
+_Parameters_ 
+```
+{
+  "action": "revokeCheckIn",
+  "data": {
+    "id": String,
+    "date": "2023-05-01" # [optional] default: today
+  }
+}
+```
+
+_Return_
+```
+{
+  "revoked": Boolean
+}
+```
+
