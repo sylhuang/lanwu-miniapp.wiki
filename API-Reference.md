@@ -51,6 +51,7 @@ _Return_
   "alias": String,
   "roles": Array[String],
   "balance": Number,
+  "visits": Number,
   "wallet": Array[Card {
     "id": String,
     "type": String,
@@ -82,6 +83,28 @@ _Return_
   "id": "000000",
   "name": "meeple000000",
   "balance": -10
+}
+```
+
+### grantAdminById
+_Description_
+* Grant or revoke admin right of a user
+
+_Parameters_ 
+```
+{
+  "action": "grantAdminById",
+  "data": {
+    "id": "000000",
+    "grant": true # [optional] default: true
+  }
+}
+```
+
+_Return_
+```
+{
+  "id": "000000"
 }
 ```
 
@@ -172,7 +195,7 @@ _Return_
 
 ### chargeCardById
 _Description_
-* Charge a card given card id based on today's date.
+* Charge a card given card id based on date.
 
 _Parameters_ 
 ```
@@ -180,7 +203,8 @@ _Parameters_
   "action": "chargeCardById",
   "data": {
     "id": "000000",
-    "cardId": "1683641095812"
+    "cardId": "1683641095812",
+    "date": "2023-05-01" # [optional] default: today
   }
 }
 ```
@@ -205,7 +229,8 @@ _Parameters_
 {
   "action": "getValidCards",
   "data": {
-    "id": "000000"
+    "id": "000000",
+    "date": "2023-05-01" # [optional] default: today
   }
 }
 ```
@@ -224,14 +249,15 @@ Array[Card {
 # checkin 签到
 ### getCheckInStatus
 _Description_
-* Get user's checkin status today.
+* Get user's checkin status.
 
 _Parameters_ 
 ```
 {
   "action": "getCheckInStatus",
   "data": {
-    "id": "000000"
+    "id": "000000",
+    "date": "2023-05-01" # [optional] default: today
   }
 }
 ```
@@ -241,12 +267,13 @@ _Return_
 {
   "isCheckedIn": Boolean,
   "cardId": String,
+  "date": Date
 }
 ```
 
 ### checkin
 _Description_
-* Check in a user today with given card. This will automatically create a new visit record for this user and charge the card or user depending on card and date.
+* Check in a user with given card. This will automatically create a new visit record for this user and charge the card or user depending on card and date.
 
 _Parameters_ 
 ```
@@ -254,7 +281,8 @@ _Parameters_
   "action": "checkin",
   "data": {
     "id": String,
-    "cardId": String
+    "cardId": String,
+    "date": "2023-05-01" # [optional] default: today
   }
 }
 ```
