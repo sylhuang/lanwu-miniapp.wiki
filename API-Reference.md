@@ -9,22 +9,7 @@ _Parameters_
 _Return_
 ```
 {
-  "id": "000000",
-  "name": "meeple000000",
-  "alias": null,
-  "roles": [
-    "user"
-  ],
-  "balance": 0,
-  "wallet": [
-    {
-      "id": "1683692161422",
-      "type": "guest",
-      "activation": "2023-05-10T04:16:01.422Z",
-      "expiration": null,
-      "balance": null
-    }
-  ]
+  "id": "000000"
 }
 ```
 
@@ -48,6 +33,7 @@ _Return_
 {
   "id": String,
   "name": String,
+  "avatar": String,
   "alias": String,
   "roles": Array[String],
   "balance": Number,
@@ -72,7 +58,10 @@ _Parameters_
   "action": "updateUserInfo",
   "data": {
     "id": "000000",
-    "balance": -10
+    "name": "mynewname", # optional
+    "balance": -10, # optional
+    "alias": "some alias", # optional
+    "avatar": "some link" # optional
   }
 }
 ```
@@ -82,7 +71,9 @@ _Return_
 {
   "id": "000000",
   "name": "meeple000000",
-  "balance": -10
+  "balance": -10,
+  "alias": "some alias",
+  "avatar": "some link"
 }
 ```
 
